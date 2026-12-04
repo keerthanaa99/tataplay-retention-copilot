@@ -38,7 +38,7 @@ An end-to-end data, machine learning, segmentation, and LLM support copilot buil
    ```
 6. Run Part D Tasks 1–3 (LLM client demos, prompt classification, Pydantic ticket extraction):
    ```bash
-   python src/part_d_prompts.py
+   python src/part_d.py
    ```
 7. Run Part D Task 4 (policy chunking, ChromaDB retrieval evaluation, grounded RAG, chunk-size comparison):
    ```bash
@@ -329,7 +329,7 @@ Standardised `tenure_months`, `hours_watched_per_week`, and `monthly_recharge_in
 
 ### 1. Reliable LLM Client (`llm_client.py`)
 
-- **Configuration switch**: By default `call_llm(messages, temperature=0.0, max_tokens=300)` routes requests to `mock_llm.post`. Setting `LLM_MODE=live` switches the same client to `requests.post` against `LLM_BASE_URL` (default `mock_llm.URL`), reading the secret key from `OPENROUTER_API_KEY` or `LLM_API_KEY` (stored in `.env`, never in code) and the model from `LLM_MODEL` (default `openai/gpt-4o-mini`).
+- **Configuration switch**: By default `call_llm(messages, temperature=0.0, max_tokens=300)` routes requests to `mock_llm.post`. Setting `LLM_MODE=live` switches the same client to `requests.post` against `LLM_BASE_URL` (default `https://openrouter.ai/api/v1/chat/completions`), reading the secret key from `OPENROUTER_API_KEY` or `LLM_API_KEY` (stored in `.env`, never in code) and the model from `LLM_MODEL` (default `openai/gpt-4o-mini`).
 - **Retry & error policy**: Retries **only** on HTTP `429` up to `3` times with exponential backoff `0.05 × 2^n` seconds (`n = 0, 1, 2`), raises immediately without retrying on `400`, `401`, and `404`, and logs a warning whenever `finish_reason == "length"`.
 
 **Client demonstrations (`mock_llm.reset()` called before each):**
